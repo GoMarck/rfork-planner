@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+import uvicorn
+
+from rfork_planner_mock.app import create_app
+from rfork_planner_mock.config import Settings
+
+
+def main() -> None:
+    settings = Settings.from_env()
+    app = create_app(settings)
+    uvicorn.run(app, host=settings.host, port=settings.port)
+
+
+if __name__ == "__main__":
+    main()

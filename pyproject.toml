@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfork-planner-mock"
+version = "0.1.0"
+description = "Mock rfork planner service compatible with vLLM seed HTTP protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "rfork-planner contributors" }]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0.0",
+  "httpx>=0.26.0",
+]
+
+[project.scripts]
+rfork-planner-mock = "rfork_planner_mock.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -14,9 +14,7 @@
 
 所有接口使用 HTTP Header 传参，与 vLLM commit `9106c17d5b8f14c2ded792bca01ba139f6c862e5` 对齐。
 
-## 3. 快速开始（规划实现后）
-
-以下命令用于 mock 服务代码落地后：
+## 3. 快速开始
 
 ```bash
 # 1) 安装构建工具
@@ -28,7 +26,7 @@ python -m build
 # 3) 安装 wheel
 pip install dist/rfork_planner_mock-<version>-py3-none-any.whl
 
-# 4) 启动服务
+# 4) 启动服务（默认 0.0.0.0:18080）
 rfork-planner-mock
 ```
 
@@ -90,3 +88,17 @@ curl -i -X POST "http://127.0.0.1:18080/put_seed" \
 
 vLLM 将按 Header 协议调用 planner。
 
+## 8. 本地替代联调脚本（requests）
+
+不依赖真实环境，可直接运行以下脚本模拟 vLLM 调用序列并自动断言协议一致性：
+
+```bash
+python3 scripts/local_protocol_e2e.py
+```
+
+脚本覆盖：
+
+- `add_seed -> get_seed -> put_seed` 主流程
+- `get_seed` 资源点占满返回 `404`
+- `put_seed` 非法 `USER_ID` 返回 `404`
+- 心跳超时（TTL）后 seed 被剔除，`get_seed` 返回 `404`
