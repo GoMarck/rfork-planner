@@ -42,7 +42,7 @@ def _start_server(port: int, ttl_sec: int, sweep_sec: int, default_points: int) 
     env["RFORK_MOCK_DEFAULT_RESOURCE_POINTS"] = str(default_points)
 
     proc = subprocess.Popen(
-        [sys.executable, "-m", "rfork_planner_mock.server"],
+        [sys.executable, "-m", "rfork_planner.server"],
         cwd=root,
         env=env,
         stdout=subprocess.PIPE,

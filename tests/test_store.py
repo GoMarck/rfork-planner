@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from rfork_planner_mock.scheduler import Scheduler
-from rfork_planner_mock.store import Store
+from rfork_planner.scheduler import Scheduler
+from rfork_planner.store import Store
 
 
 class FakeClock:

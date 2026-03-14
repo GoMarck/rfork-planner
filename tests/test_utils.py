@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from rfork_planner_mock.utils import (
+from rfork_planner.utils import (
     HeaderError,
     parse_add_seed_headers,
     parse_get_seed_headers,
@@ -18,15 +18,15 @@ def test_parse_get_seed_requires_seed_key() -> None:
 def test_parse_add_seed_valid() -> None:
     parsed = parse_add_seed_headers(
         {
-            "SEED_KEY": "k",
-            "SEED_IP": "1.2.3.4",
-            "SEED_PORT": "18080",
-            "SEED_RANK": "0",
-            "SEED_REFCNT": "0",
-        }
-    )
+                "SEED_KEY": "k",
+                "SEED_IP": "1.2.3.4",
+                "SEED_PORT": "1223",
+                "SEED_RANK": "0",
+                "SEED_REFCNT": "0",
+            }
+        )
     assert parsed.seed_key == "k"
-    assert parsed.seed_port == 18080
+    assert parsed.seed_port == 1223
     assert parsed.seed_rank == 0
 
 

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Request, Response, status
 
-from rfork_planner_mock.store import Store
-from rfork_planner_mock.utils import (
+from rfork_planner.store import Store
+from rfork_planner.utils import (
     HeaderError,
     parse_add_seed_headers,
     parse_get_seed_headers,

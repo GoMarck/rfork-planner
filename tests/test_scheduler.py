@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from rfork_planner_mock.models import SeedRecord
-from rfork_planner_mock.scheduler import Scheduler
+from rfork_planner.models import SeedRecord
+from rfork_planner.scheduler import Scheduler
 
 
 def make_seed(identity_idx: int, hb: float, used: int = 0, total: int = 1) -> SeedRecord:

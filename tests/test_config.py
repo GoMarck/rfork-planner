@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from rfork_planner_mock.config import Settings
+from rfork_planner.config import Settings
 
 
 def test_settings_reject_invalid_values() -> None:

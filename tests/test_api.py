@@ -4,8 +4,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from rfork_planner_mock.app import create_app
-from rfork_planner_mock.config import Settings
+from rfork_planner.app import create_app
+from rfork_planner.config import Settings
 
 
 def build_client(
@@ -18,7 +18,7 @@ def build_client(
     app = create_app(
         Settings(
             host="127.0.0.1",
-            port=18080,
+            port=1223,
             heartbeat_ttl_sec=ttl,
             heartbeat_sweep_sec=sweep,
             default_resource_points=points,

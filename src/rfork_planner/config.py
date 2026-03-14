@@ -7,7 +7,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Settings:
     host: str = "0.0.0.0"
-    port: int = 18080
+    port: int = 1223
     heartbeat_ttl_sec: int = 60
     heartbeat_sweep_sec: int = 5
     default_resource_points: int = 1
@@ -29,7 +29,7 @@ class Settings:
     def from_env() -> "Settings":
         return Settings(
             host=os.getenv("RFORK_MOCK_HOST", "0.0.0.0"),
-            port=int(os.getenv("RFORK_MOCK_PORT", "18080")),
+            port=int(os.getenv("RFORK_MOCK_PORT", "1223")),
             heartbeat_ttl_sec=int(os.getenv("RFORK_MOCK_HEARTBEAT_TTL_SEC", "60")),
             heartbeat_sweep_sec=int(os.getenv("RFORK_MOCK_HEARTBEAT_SWEEP_SEC", "5")),
             default_resource_points=int(os.getenv("RFORK_MOCK_DEFAULT_RESOURCE_POINTS", "1")),

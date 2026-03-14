@@ -168,7 +168,7 @@ curl -i -X POST "${RFORK_SCHEDULER_URL}/put_seed" \
 
 ## 7. Mock 服务实现设计（纯 Python）
 
-建议包名：`rfork_planner_mock`
+建议包名：`rfork_planner`
 
 ```text
 rfork-planner/
@@ -176,7 +176,7 @@ rfork-planner/
   pyproject.toml
   docs/
     rfork-planner.md
-  src/rfork_planner_mock/
+  src/rfork_planner/
     __init__.py
     app.py
     api.py
@@ -204,7 +204,7 @@ rfork-planner/
 ### 7.2 可配置项
 
 - `RFORK_MOCK_HOST`（默认 `0.0.0.0`）
-- `RFORK_MOCK_PORT`（默认 `18080`）
+- `RFORK_MOCK_PORT`（默认 `1223`）
 - `RFORK_MOCK_HEARTBEAT_TTL_SEC`（固定要求默认 `60`）
 - `RFORK_MOCK_HEARTBEAT_SWEEP_SEC`（默认 `5`）
 - `RFORK_MOCK_DEFAULT_RESOURCE_POINTS`（默认 `1`）
@@ -215,9 +215,9 @@ rfork-planner/
 采用 PEP 621：
 
 - 构建：`python -m build`
-- 安装：`pip install dist/rfork_planner_mock-<version>-py3-none-any.whl`
+- 安装：`pip install dist/rfork_planner-<version>-py3-none-any.whl`
 - CLI 入口：
-  - `rfork-planner-mock = rfork_planner_mock.server:main`
+  - `rfork_planner = rfork_planner.server:main`
 
 ## 9. 分步骤执行计划（含验收与回归）
 
@@ -227,12 +227,12 @@ rfork-planner/
 
 - 初始化 `src/` 布局
 - 配置 `pyproject.toml`
-- 提供 `rfork-planner-mock` 启动命令
+- 提供 `rfork_planner` 启动命令
 
 测试用例验收：
 
 - `python -m build` 产出 wheel
-- 新建虚拟环境可 `pip install` 并执行 `rfork-planner-mock --help`
+- 新建虚拟环境可 `pip install` 并执行 `rfork_planner --help`
 
 执行回归通过：
 

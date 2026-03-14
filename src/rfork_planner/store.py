@@ -6,8 +6,8 @@ import uuid
 from collections import defaultdict
 from typing import Callable
 
-from rfork_planner_mock.models import LeaseRecord, SeedRecord
-from rfork_planner_mock.scheduler import Scheduler
+from rfork_planner.models import LeaseRecord, SeedRecord
+from rfork_planner.scheduler import Scheduler
 
 
 class Store:

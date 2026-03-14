@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import uvicorn
 
-from rfork_planner_mock.app import create_app
-from rfork_planner_mock.config import Settings
+from rfork_planner.app import create_app
+from rfork_planner.config import Settings
 
 
 def main() -> None:

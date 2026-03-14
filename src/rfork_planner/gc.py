@@ -4,7 +4,7 @@ import threading
 import time
 from typing import Optional
 
-from rfork_planner_mock.store import Store
+from rfork_planner.store import Store
 
 
 class HeartbeatGc:

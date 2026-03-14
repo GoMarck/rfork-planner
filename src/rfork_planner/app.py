@@ -4,11 +4,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from rfork_planner_mock.api import build_router
-from rfork_planner_mock.config import Settings
-from rfork_planner_mock.gc import HeartbeatGc
-from rfork_planner_mock.scheduler import Scheduler
-from rfork_planner_mock.store import Store
+from rfork_planner.api import build_router
+from rfork_planner.config import Settings
+from rfork_planner.gc import HeartbeatGc
+from rfork_planner.scheduler import Scheduler
+from rfork_planner.store import Store
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:

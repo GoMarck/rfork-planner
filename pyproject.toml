@@ -3,7 +3,7 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rfork-planner-mock"
+name = "rfork_planner"
 version = "0.1.0"
 description = "Mock rfork planner service compatible with vLLM seed HTTP protocol"
 readme = "README.md"
@@ -21,7 +21,7 @@ test = [
 ]
 
 [project.scripts]
-rfork-planner-mock = "rfork_planner_mock.server:main"
+rfork_planner = "rfork_planner.server:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Iterable
 
-from rfork_planner_mock.models import SeedRecord
+from rfork_planner.models import SeedRecord
 
 
 class Scheduler:

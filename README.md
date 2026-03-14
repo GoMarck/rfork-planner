@@ -24,16 +24,16 @@ python -m pip install --upgrade build
 python -m build
 
 # 3) 安装 wheel
-pip install dist/rfork_planner_mock-<version>-py3-none-any.whl
+pip install dist/rfork_planner-<version>-py3-none-any.whl
 
-# 4) 启动服务（默认 0.0.0.0:18080）
-rfork-planner-mock
+# 4) 启动服务（默认 0.0.0.0:1223）
+rfork_planner
 ```
 
 ## 4. 关键配置
 
 - `RFORK_MOCK_HOST`：监听地址，默认 `0.0.0.0`
-- `RFORK_MOCK_PORT`：监听端口，默认 `18080`
+- `RFORK_MOCK_PORT`：监听端口，默认 `1223`
 - `RFORK_MOCK_HEARTBEAT_TTL_SEC`：心跳超时阈值，默认 `60`
 - `RFORK_MOCK_HEARTBEAT_SWEEP_SEC`：保活扫描周期，默认 `5`
 - `RFORK_MOCK_DEFAULT_RESOURCE_POINTS`：seed 默认资源点容量，默认 `1`
@@ -44,7 +44,7 @@ rfork-planner-mock
 ### 5.1 add_seed
 
 ```bash
-curl -i -X POST "http://127.0.0.1:18080/add_seed" \
+curl -i -X POST "http://127.0.0.1:1223/add_seed" \
   -H "SEED_KEY: modelA\$strategyA\$kv_both\$0\$0" \
   -H "SEED_IP: 10.0.0.10" \
   -H "SEED_PORT: 19000" \
@@ -55,7 +55,7 @@ curl -i -X POST "http://127.0.0.1:18080/add_seed" \
 ### 5.2 get_seed
 
 ```bash
-curl -i -X GET "http://127.0.0.1:18080/get_seed" \
+curl -i -X GET "http://127.0.0.1:1223/get_seed" \
   -H "SEED_KEY: modelA\$strategyA\$kv_both\$0\$0"
 ```
 
@@ -64,7 +64,7 @@ curl -i -X GET "http://127.0.0.1:18080/get_seed" \
 ### 5.3 put_seed
 
 ```bash
-curl -i -X POST "http://127.0.0.1:18080/put_seed" \
+curl -i -X POST "http://127.0.0.1:1223/put_seed" \
   -H "SEED_IP: 10.0.0.10" \
   -H "SEED_PORT: 19000" \
   -H "SEED_RANK: 0" \
